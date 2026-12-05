@@ -15,7 +15,7 @@ public class Gyro extends SubsystemBase {
     }
     @Override
     public void periodic() {
-        gyro.updateInputs(inputs);
+        io.updateInputs(inputs);
         Logger.processInputs("Gyro", inputs);
 
 
