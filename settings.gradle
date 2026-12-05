@@ -4,10 +4,6 @@ pluginManagement {
     repositories {
         mavenLocal()
         gradlePluginPortal()
-        mavenCentral()
-        mavenLocal()
-        maven { url 'https://frcmaven.wpi.edu/artifactory/release' }
-        maven { url 'https://3015rangerrobotics.github.io/AdvantageKit/maven'}
         String frcYear = '2025'
         File frcHome
         if (OperatingSystem.current().isWindows()) {

@@ -1,17 +1,37 @@
-package frc.robot.Subsystems.Drive;
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.geometry.Twist2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
-import edu.wpi.first.math.kinematics.SwerveModulePosition;
-import edu.wpi.first.math.kinematics.SwerveModuleState;
+package frc.robot.subsystems.Drive;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-public class Drive extends SubsystemBase{
-    private final Module[] modules = new Module[4];
-    
+// import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
+public class Drive extends SubsystemBase{
+
+    private static ModuleIOCIM driveGroup = new ModuleIOCIM();
+
+
+    public Drive () {
+        driveGroup = new ModuleIOCIM();
+
+        
+    }
+
+    public void runVoltage(Double leftVoltage, Double rightVoltage) {
+        double leftOutVoltage = leftVoltage * 3;
+        double rightOutVoltage = rightVoltage * 3;
+        driveGroup.driveLeft(leftOutVoltage);
+        driveGroup.driveRight(rightOutVoltage);
+    }
+
+    public void runLeftVoltage(float voltage) {
+        driveGroup.driveLeft(voltage);
+    }
+    public void runRightVoltage(float voltage) {
+        driveGroup.driveRight(voltage);
+    }
+    
+    public void stopVoltage() {
+        driveGroup.stopVoltage();
+    }
+
+
+
+    
 }
