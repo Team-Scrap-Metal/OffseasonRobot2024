@@ -1,10 +1,10 @@
 package frc.robot.subsystems.Shooter;
 
-import com.ctre.phoenix6.motorcontrol.can.VictorSPX;
-import com.ctre.phoenix6.motorcontrol.can.WPI_VictorSPX;
+import com.ctre.phoenix.motorcontrol.can.VictorSPX;
+import com.ctre.phoenix.motorcontrol.can.WPI_VictorSPX;
 
 public class ShooterIOCIM implements ShooterIO{
-    private final VictorSPX shooterSPX;
+    private final WPI_VictorSPX shooterSPX;
 
 
     public ShooterIOCIM () {
